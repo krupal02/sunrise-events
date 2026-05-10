@@ -1,0 +1,108 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 20 16% 20%;
+    --card: 350 30% 98%;
+    --card-foreground: 20 16% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 16% 20%;
+    --primary: 350 80% 90%;
+    --primary-foreground: 20 16% 20%;
+    --secondary: 340 20% 96%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 340 10% 95%;
+    --muted-foreground: 20 10% 45%;
+    --accent: 330 85% 57%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 340 15% 90%;
+    --input: 340 15% 90%;
+    --ring: 330 85% 57%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-lato;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/70 border border-white/40 shadow-lg;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-6 md:px-12;
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(255,182,193,0.3), rgba(255,105,180,0.2), rgba(255,20,147,0.1));
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:translate-y-[-4px] hover:shadow-xl;
+}
+
+.image-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+/* Confetti pieces */
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  border-radius: 2px;
+  animation: confetti-fall 3s ease-in-out forwards;
+}
+
+/* Premium gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #FF69B4, #FF1493, #FFB6C1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer effect for loading states */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,105,180,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
+}
